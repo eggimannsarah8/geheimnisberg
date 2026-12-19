@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>Miros Geheimnisberg</title>
+<meta name="claude:search" content="Ein Kalender mit zehn Türchen in einem gemalten Berg. Jeden Tag öffnet sich ein Türchen, man hört eine Geschichte und packt danach ein echtes Päckli aus. Abendstimmung in Rosa und Violett mit Holztüren. Ähnlich wie ein Adventskalender zum Hören.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&family=Nunito:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2e1836;--rock:#4a2a52;--deep:#2a1531;--wood:#b4532f;--snow:#fff4ec;--glow:#ffe3b0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--deep);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.nr{font-family:"Londrina Solid",Impact,sans-serif;font-weight:900;line-height:1.05;margin:0}
+button{font:700 18px/1.2 Nunito,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.szene{position:relative;height:max(100svh,62vw,700px);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.szene>svg{position:absolute;inset:0;width:100%;height:100%}
+header{position:relative;padding:26px max(5vw,20px) 0}
+h1{font-size:clamp(40px,9vw,52px)}
+header p{margin:6px 0 0;max-width:19em;font-weight:700}
+.berg{position:relative;display:grid;gap:20px;justify-items:center;padding-bottom:30px}
+.reihe{display:flex;gap:15px}
+.tuer{position:relative;width:clamp(64px,17vw,80px);aspect-ratio:3/4;padding:0;border:0;border-radius:40px 40px 6px 6px;background:#1b0c20;box-shadow:0 0 0 5px #6f4668,0 8px 0 5px #351c3c}
+.blatt{position:absolute;inset:0;border-radius:inherit;display:grid;place-items:center;transform-origin:left;transition:transform .8s;background:repeating-linear-gradient(90deg,#0000 0 21px,#0003 21px 23px),linear-gradient(100deg,#cf6a3f,var(--wood) 55%,#8f3c22);color:var(--snow)}
+.blatt::before,.blatt::after{content:"";position:absolute;left:0;width:58%;height:5px;background:#3a1c26;border-radius:0 5px 5px 0;top:30%}
+.blatt::after{top:80%}
+.nr{font-size:clamp(34px,9vw,46px);position:relative;z-index:1;text-shadow:0 2px 0 #5d2415}
+.zu .blatt{filter:brightness(.62) saturate(.8)}
+.heute{box-shadow:0 0 0 5px var(--glow),0 8px 0 5px #351c3c}
+.offen .blatt{transform:perspective(300px) rotateY(-68deg)}
+.offen{background:radial-gradient(circle at 60% 60%,#fff2d8,#e79b86 75%)}
+.tuer>svg{position:absolute;left:34%;top:26%;width:56%;height:64%;opacity:0}
+.offen>svg{opacity:1}
+.wackel{animation:wackel .4s}
+@keyframes wackel{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+#hinweis{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--snow);padding:12px 20px;border-radius:14px;font-weight:700;text-align:center;z-index:3}
+#hinweis:empty{display:none}
+</style>
+<main class="szene">
+<svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7b9a1"/><stop offset=".6" stop-color="#e98f95"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#714474"/><stop offset="1" stop-color="#43254c"/></linearGradient>
+</defs>
+<path fill="url(#h)" d="M0 0h1200v900H0z"/>
+<circle cx="742" cy="268" r="62" fill="#fff0d6"/>
+<path fill="#d68297" d="M0 520 90 420 170 470 300 330 390 440 480 380 600 520 760 400 850 350 930 430 1040 310 1130 420 1200 370V900H0z"/>
+<path fill="#f9d3c4" d="m300 330-52 56 34-8 18 20 24-26 24 18zM1040 310l-46 54 30-6 20 22 18-26 26 8z"/>
+<path fill="#a35d83" d="M0 640 130 540 230 610 350 500 470 640 760 640 880 510 1000 600 1100 520 1200 590V900H0z"/>
+<path fill="url(#b)" d="M600 225C570 262 548 300 520 345 494 380 486 420 452 462 408 520 398 560 352 618 300 690 250 760 150 900H1050C960 770 900 700 852 622 806 560 800 520 752 464 714 420 708 384 684 346 654 300 630 262 600 225z"/>
+<path fill="#371d40" opacity=".55" d="M600 225C630 262 654 300 684 346 708 384 714 420 752 464 800 520 806 560 852 622 900 700 960 770 1050 900H790C800 800 730 760 742 680 750 600 690 560 692 480 690 400 630 330 600 225z"/>
+<path fill="#fff4ec" d="M600 225C572 260 550 296 526 336l22-8 12 24 20-26 18 34 20-36 22 22 14-18 24 12C652 296 628 260 600 225z"/>
+<path fill="#e7b6b8" d="M600 225c28 35 52 71 78 115l-24-12-14 18-22-22c2-34-8-66-18-99z"/>
+<path fill="#5b3360" d="M0 760c90-30 170-10 240 50s130 60 170 90H0zM1200 740c-100-20-190 20-250 80s-120 50-160 80h410z"/>
+<g fill="#2d1735"><path d="m90 690 44 90h-22l36 70H32l36-70H46zM210 750l34 70h-16l28 54h-92l28-54h-16zM1110 680l46 94h-22l38 72h-124l38-72h-22zM990 760l32 66h-14l26 50h-88l26-50h-14z"/></g>
+<path fill="#2a1531" d="M0 868c200-34 380-12 600-10s420-30 600 0v42H0z"/>
+</svg>
+<header><h1>Miros Geheimnisberg</h1><p id="stand"></p></header>
+<div class="berg" id="berg"></div>
+</main>
+<p id="hinweis" role="status"></p>
+
+<style>
+footer{color:#f3d9dc;padding:20px max(5vw,20px) 34px;max-width:720px;margin:auto}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+footer p{margin:6px 0 12px}
+footer label{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:700}
+footer input{width:24px;height:24px;accent-color:#e98f95}
+</style>
+<footer><details><summary>Für Erwachsene</summary>
+<p id="aufnahmen"></p>
+<p>Am ruhigsten geht es, wenn das Handy während der Geschichte mit dem Bildschirm nach unten auf dem Tisch liegt.</p>
+<label for="test"><input type="checkbox" id="test">Alle Türchen zum Testen freigeben</label>
+</details></footer>
+
+<style>
+dialog{border:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--deep);color:var(--snow)}
+.raum{min-height:100%;display:grid;grid-template-rows:auto 1fr;padding:16px 20px 36px}
+#zurueck{justify-self:end;width:52px;height:52px;border:0;border-radius:50%;background:#4a2a52;color:var(--snow);display:grid;place-items:center}
+.mitte{display:grid;justify-items:center;align-content:center;gap:22px;text-align:center}
+.bild{width:min(58vw,260px,38svh);position:relative}
+.bild svg{display:block;width:100%;position:relative}
+.bild::before{content:"";position:absolute;inset:-28%;border-radius:50%;background:radial-gradient(circle,#e98f9577,#e98f9500 68%)}
+.hoert .bild::before{animation:atem 6s ease-in-out infinite}
+@keyframes atem{50%{opacity:.25}}
+.mitte h2{font-size:clamp(32px,8vw,46px);max-width:13em}
+.mitte p{margin:0;max-width:26em;font-size:18px}
+#los{display:flex;align-items:center;gap:14px;min-height:72px;padding:0 32px;border:0;border-radius:36px;background:#f7b9a1;color:var(--ink);font-size:21px}
+#los svg{width:28px;height:28px;flex:none}
+.hoert #los{background:#4a2a52;color:var(--snow)}
+</style>
+<dialog id="dialog" aria-labelledby="titel"><div class="raum" id="raum">
+<button id="zurueck" aria-label="Zurück zum Berg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+<div class="mitte"><div class="bild" id="bild"></div><h2 id="titel"></h2><p id="text"></p><button id="los"></button></div>
+</div></dialog>
+
+<script>
+{
+// Erster Tag des Kalenders: Jahr, Monat (0 = Januar), Tag
+const START=[2026,11,20];
+// Aufnahmen pro Türchen: [Geschichte, nach dem Auspacken]
+const AUDIO={1:['audio/1a.mp3'],2:['audio/2a.mp3'],3:['audio/3a.mp3'],4:['audio/4a.mp3'],5:['audio/5a.mp3'],6:['audio/6a.mp3'],7:['audio/7a.mp3'],8:['audio/8a.mp3'],9:['audio/9a.mp3'],10:['audio/10a.mp3']};
+
+const $=i=>document.getElementById(i);
+const FARBE=['#cdb7ef','#f6e3d6','#b9e3e0','#f4c98f','#e6f5fb','#f2a7b8','#8a6a63','#c9e2b0','#fff0c2','#bfa4f0'];
+const tag=n=>new Date(START[0],START[1],START[2]+n-1);
+const datum=n=>tag(n).toLocaleDateString('de-CH',{day:'numeric',month:'long'}).replace(' ','\u00a0');
+const frei=n=>$('test').checked||new Date()>=tag(n);
+let fertig=[];try{fertig=JSON.parse(localStorage.getItem('kristallberg'))||[]}catch{}
+
+const kristall=f=>`<svg viewBox="0 0 60 80" aria-hidden="true"><path fill="${f}" d="M30 2 48 22v42L30 78 12 64V22z"/><path fill="#fff" opacity=".55" d="M30 2 12 22v42l10 8V26z"/><path fill="#2a1531" opacity=".22" d="M30 2l18 20v42l-10 8V26z"/></svg>`;
+const paeckli=(n,auf)=>`<svg viewBox="0 0 200 200" aria-hidden="true">${auf?`
+<path fill="#fff0d6" opacity=".8" d="M60 96 30 20h140l-30 76z"/><path fill="#8f3c22" d="M34 92h132v22H34z"/>`:''}
+<path fill="#cf6a3f" d="M30 ${auf?100:72}h140v${auf?88:116}H30z"/><path fill="#a84a2b" d="M128 ${auf?100:72}h42v${auf?88:116}h-42z"/>
+${auf?'':`<path fill="#e07f52" d="M22 58h156v30H22z"/><path fill="#b4532f" d="M130 58h48v30h-48z"/><path fill="#fff4ec" d="M90 58h20v30H90z"/><path fill="none" stroke="#fff4ec" stroke-width="11" stroke-linejoin="round" d="M100 56C70 14 40 26 52 44c8 12 30 12 48 12 18 0 40 0 48-12 12-18-18-30-48 12z"/>`}
+<path fill="#fff4ec" d="M90 ${auf?100:88}h20v${auf?88:100}H90z"/><circle cx="100" cy="140" r="31" fill="#fff4ec"/><text x="100" y="155" text-anchor="middle" font-family="Londrina Solid,Impact,sans-serif" font-weight="900" font-size="42" fill="#2e1836">${n}</text></svg>`;
+const SYM={play:'<path fill="currentColor" d="M6 3l19 11L6 25z"/>',pause:'<path fill="currentColor" d="M5 3h7v22H5zM16 3h7v22h-7z"/>',ok:'<path fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M4 15l7 7L24 6"/>'};
+const knopf=(s,t)=>$('los').innerHTML=`<svg viewBox="0 0 28 28" aria-hidden="true">${SYM[s]}</svg>${t}`;
+
+function malen(){
+  const heute=[...Array(10)].map((_,i)=>i+1).filter(n=>new Date()>=tag(n)).pop()||0;
+  // Unten beginnt der Weg, das zehnte Türchen liegt beim Gipfel
+  $('berg').innerHTML=[[10],[8,9],[5,6,7],[1,2,3,4]].map(r=>`<div class="reihe">${r.map(n=>{
+    const offen=fertig.includes(n),k=!frei(n)?'zu':offen?'offen':'heute';
+    return `<button class="tuer ${k}" data-n="${n}" aria-label="Türchen ${n}${k=='zu'?', noch zu':''}">${kristall(FARBE[n-1])}<span class="blatt"><span class="nr">${n}</span></span></button>`}).join('')}</div>`).join('');
+  $('stand').textContent=!heute?`Das erste Türchen geht am ${datum(1)} auf.`:fertig.length>=10?'Alle zehn Türchen sind offen.':fertig.includes(heute)?'Morgen wartet das nächste Türchen.':`Heute geht Türchen ${heute} auf.`;
+  if(heute==10&&fertig.includes(10)&&fertig.length<10)$('stand').textContent='Es warten noch Türchen auf dich.';
+}
+
+let n=0,schritt='',ton=null,uhr=0;
+function zeige(s){
+  schritt=s;$('raum').classList.toggle('hoert',s=='hoert1'||s=='hoert2');
+  $('bild').innerHTML=paeckli(n,s=='danach'||s=='hoert2'||s=='ende');$('los').hidden=false;$('los').style.display='';
+  const T={
+    start:['Hol dein Päckli!','Noch nicht auspacken. Zuerst kommt die Geschichte.','play','Geschichte hören'],
+    hoert1:['Psst, hör gut zu','Leg das Handy auf den Tisch.','pause','Pause'],
+    danach:['Jetzt darfst du auspacken!','Schau es dir in Ruhe an. Danach geht es weiter.','ok','Ausgepackt'],
+    hoert2:['Hör zu','','pause','Pause'],
+    ende:[n<10?'Bis morgen, Miro!':'Das waren alle zehn, Miro!',n<10?'Jetzt hat das Handy Pause.':'Leg alle Kristalle in einen Kreis.','ok','Fertig']}[s];
+  $('titel').textContent=T[0];$('text').textContent=T[1];knopf(T[2],T[3]);
+}
+function stopp(){if(ton){ton.onended=ton.onerror=null;ton.pause();ton=null}}
+function spiele(teil){
+  stopp();const weiter=()=>{stopp();zeige(teil?'ende':'danach')};
+  zeige(teil?'hoert2':'hoert1');
+  const datei=AUDIO[n]?.[teil];
+  if(!datei){$('text').textContent='Hier kommt noch die Aufnahme hinein.';knopf('ok','Weiter');return}
+  ton=new Audio(datei);ton.onended=weiter;
+  const fehler=()=>{$('text').textContent='Der Ton startet nicht. Tippe noch einmal.';knopf('play','Weiter hören')};
+  ton.onerror=fehler;ton.play().catch(fehler);
+}
+$('los').onclick=()=>{
+  if(schritt=='start')return spiele(0);
+  if(schritt=='danach')return AUDIO[n]&&!AUDIO[n][1]?zeige('ende'):spiele(1);
+  if(schritt=='ende'){
+    if(!$('test').checked&&!fertig.includes(n)){fertig.push(n);try{localStorage.setItem('kristallberg',JSON.stringify(fertig))}catch{}}
+    return $('dialog').close();
+  }
+  if(!ton)return zeige(schritt=='hoert1'?'danach':'ende');
+  if(ton.error)return spiele(schritt=='hoert1'?0:1);
+  if(ton.paused){ton.play().catch(()=>{});$('text').textContent='';knopf('pause','Pause')}else{ton.pause();knopf('play','Weiter hören')}
+};
+$('zurueck').onclick=()=>$('dialog').close();
+$('dialog').onclose=()=>{stopp();malen()};
+$('berg').onclick=e=>{
+  const b=e.target.closest('.tuer');if(!b)return;n=+b.dataset.n;
+  if(!frei(n)){b.classList.remove('wackel');void b.offsetWidth;b.classList.add('wackel');
+    $('hinweis').textContent=`Türchen ${n} schläft noch. Es geht am ${datum(n)} auf.`;clearTimeout(uhr);uhr=setTimeout(()=>$('hinweis').textContent='',3500);return}
+  $('hinweis').textContent='';zeige('start');$('dialog').showModal();
+};
+$('test').onchange=malen;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('dialog').open)malen()});
+const da=Object.keys(AUDIO).length;
+$('aufnahmen').textContent=da==10?'Alle 10 Aufnahmen sind eingebaut.':da?`${da} von 10 Aufnahmen sind eingebaut.`:'Die Aufnahmen fehlen noch.';
+malen();
+}
+</script>
+</body>
+</html>
